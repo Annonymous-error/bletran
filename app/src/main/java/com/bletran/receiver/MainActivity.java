@@ -10,6 +10,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.media.AudioDeviceInfo;
@@ -35,7 +37,10 @@ import java.util.Set;
 public class MainActivity extends Activity {
 
     private static final int REQ_DISCOVERABLE = 101;
+    private static final int REQ_BT_PERMISSIONS = 102;
     private static final String ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION";
+
+    private TextView tvAppVersion;
 
     private TextView tvModeBadge;
     private TextView tvScanMode;
@@ -93,6 +98,7 @@ public class MainActivity extends Activity {
         bindViews();
         setupListeners();
         syncVolumeSlider();
+        ensureBluetoothPermissions();
     }
 
     @Override
@@ -129,6 +135,8 @@ public class MainActivity extends Activity {
     }
 
     private void bindViews() {
+        tvAppVersion = findViewById(R.id.tvAppVersion);
+        tvAppVersion.setText("Version " + getAppVersionName() + " • Android 6–14");
         tvModeBadge = findViewById(R.id.tvModeBadge);
         tvScanMode = findViewById(R.id.tvScanMode);
         tvConnectionStatus = findViewById(R.id.tvConnectionStatus);
@@ -147,6 +155,36 @@ public class MainActivity extends Activity {
 
         swKeepAwake.setChecked(prefs.getBoolean("keep_awake", true));
         swAutoBoot.setChecked(prefs.getBoolean("auto_start_boot", false));
+    }
+
+    private String getAppVersionName() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return info.versionName != null ? info.versionName : "1";
+        } catch (PackageManager.NameNotFoundException e) {
+            return "1";
+        }
+    }
+
+    private void ensureBluetoothPermissions() {
+        if (Build.VERSION.SDK_INT < 31) {
+            return;
+        }
+        String[] perms = new String[]{
+                "android.permission.BLUETOOTH_CONNECT",
+                "android.permission.BLUETOOTH_SCAN",
+                "android.permission.BLUETOOTH_ADVERTISE"
+        };
+        boolean missing = false;
+        for (String perm : perms) {
+            if (checkSelfPermission(perm) != PackageManager.PERMISSION_GRANTED) {
+                missing = true;
+                break;
+            }
+        }
+        if (missing) {
+            requestPermissions(perms, REQ_BT_PERMISSIONS);
+        }
     }
 
     private void setupListeners() {

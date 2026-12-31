@@ -8,10 +8,10 @@ android {
 
     defaultConfig {
         applicationId "com.bletran.receiver"
-        minSdk 24
-        targetSdk 28
+        minSdk 23
+        targetSdk 34
         versionCode 1
-        versionName "1.0"
+        versionName "1"
     }
 
     buildTypes {

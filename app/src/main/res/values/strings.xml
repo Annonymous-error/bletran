@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Woofer BT Receiver</string>
+    <string name="app_name">btreciever_version_android_version_supported</string>
     <string name="subtitle">Bluetooth A2DP Sink for 3.5 mm Audio</string>
     <string name="mode_receiver_on">Receiver Mode Active</string>
     <string name="mode_receiver_off">Normal Phone Mode</string>
