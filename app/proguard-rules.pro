@@ -1,0 +1,3 @@
+-keep class com.bletran.receiver.** { *; }
+-dontwarn android.bluetooth.**
+-dontwarn android.media.**

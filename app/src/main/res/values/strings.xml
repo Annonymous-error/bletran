@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Woofer BT Receiver</string>
+    <string name="subtitle">Bluetooth A2DP Sink for 3.5 mm Audio</string>
+    <string name="mode_receiver_on">Receiver Mode Active</string>
+    <string name="mode_receiver_off">Normal Phone Mode</string>
+    <string name="enable_receiver">Enable BT Receiver Mode</string>
+    <string name="restore_normal">Switch to Normal Mode</string>
+    <string name="make_discoverable">Make Discoverable</string>
+    <string name="rename_device">Rename</string>
+    <string name="auto_boot_label">Auto-start Receiver Mode on Boot</string>
+    <string name="keep_awake_label">Keep CPU awake while receiving</string>
+</resources>
